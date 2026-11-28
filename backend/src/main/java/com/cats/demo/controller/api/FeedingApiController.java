@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.dto.DailyFeedingDTO;
 import com.cats.demo.record.FeedingRequest;
@@ -18,12 +18,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/feeding")
-public class FeedingController {
+public class FeedingApiController {
 
     private final FeedingEntryRepository feedingEntryRepository;
     private final FeedingEntryService feedingEntryService;
 
-    public FeedingController(FeedingEntryRepository feedingEntryRepository, FeedingEntryService feedingEntryService) {
+    public FeedingApiController(FeedingEntryRepository feedingEntryRepository, FeedingEntryService feedingEntryService) {
         this.feedingEntryRepository = feedingEntryRepository;
         this.feedingEntryService = feedingEntryService;
     }

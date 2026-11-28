@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.mapping.CatFoodMapping;
 import com.cats.demo.dto.CheapestFoodDTO;
@@ -20,11 +20,11 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/food-price")
-public class FoodPriceController {
+public class FoodPriceApiController {
 
     private final SupplierPriceRepository supplierPriceRepository;
 
-    public FoodPriceController(SupplierPriceRepository supplierPriceRepository) {
+    public FoodPriceApiController(SupplierPriceRepository supplierPriceRepository) {
         this.supplierPriceRepository = supplierPriceRepository;
     }
 

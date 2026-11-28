@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.entity.FoodConcept;
 import com.cats.demo.repository.FoodConceptRepository;
@@ -14,11 +14,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/food")
-public class FoodController {
+public class FoodApiController {
 
     private final FoodConceptRepository foodConceptRepository;
 
-    public FoodController(FoodConceptRepository foodConceptRepository) {
+    public FoodApiController(FoodConceptRepository foodConceptRepository) {
         this.foodConceptRepository = foodConceptRepository;
     }
 

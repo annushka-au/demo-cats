@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Server-side rendered view (Spring MVC Model -> Thymeleaf template),
- * as opposed to CatController / FoodController which return JSON for REST clients.
+ * as opposed to CatApiController / FoodApiController which return JSON for REST clients.
  *
  * Only 4 cats ever exist, so pagination isn't meaningful here - just filter
  * (by name) and sort, unlike the feeding history table which also paginates.

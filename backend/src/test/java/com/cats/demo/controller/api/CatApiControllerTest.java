@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.entity.Cat;
 import com.cats.demo.repository.CatRepository;
@@ -19,16 +19,16 @@ import static org.mockito.Mockito.when;
 
 /**
  * Plain Mockito unit tests - no Spring context, no database. CatRepository is
- * mocked so these run in milliseconds and only exercise CatController's own logic.
+ * mocked so these run in milliseconds and only exercise CatApiController's own logic.
  */
 @ExtendWith(MockitoExtension.class)
-class CatControllerTest {
+class CatApiControllerTest {
 
     @Mock
     private CatRepository catRepository;
 
     @InjectMocks
-    private CatController catController;
+    private CatApiController catController;
 
     @Test
     void all_returnsEveryCatFromTheRepository() {

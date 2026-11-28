@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.entity.Cat;
 import com.cats.demo.repository.CatRepository;
@@ -13,11 +13,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/cats")
-public class CatController {
+public class CatApiController {
 
     private final CatRepository catRepository;
 
-    public CatController(CatRepository catRepository) {
+    public CatApiController(CatRepository catRepository) {
         this.catRepository = catRepository;
     }
 

@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.entity.FoodConcept;
 import com.cats.demo.repository.FoodConceptRepository;
@@ -14,13 +14,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class FoodControllerTest {
+class FoodApiControllerTest {
 
     @Mock
     private FoodConceptRepository foodConceptRepository;
 
     @InjectMocks
-    private FoodController foodController;
+    private FoodApiController foodController;
 
     @Test
     void broaderPath_walksUpTheOntologyChainToTheRoot() {

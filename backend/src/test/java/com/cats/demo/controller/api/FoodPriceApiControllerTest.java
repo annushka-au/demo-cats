@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.dto.CheapestFoodDTO;
 import com.cats.demo.entity.SupplierPrice;
@@ -17,13 +17,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class FoodPriceControllerTest {
+class FoodPriceApiControllerTest {
 
     @Mock
     private SupplierPriceRepository supplierPriceRepository;
 
     @InjectMocks
-    private FoodPriceController foodPriceController;
+    private FoodPriceApiController foodPriceController;
 
     @Test
     void cheapestToday_picksTheMinimumPricedQuote_andItsCat() {

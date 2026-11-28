@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.config.AppVersionProvider;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,11 +10,11 @@ import java.util.Map;
 /** Lets non-Thymeleaf clients (e.g. the React SPA) show the same version as the server-rendered pages' footer. */
 @RestController
 @RequestMapping("/api/version")
-public class VersionController {
+public class VersionApiController {
 
     private final AppVersionProvider appVersionProvider;
 
-    public VersionController(AppVersionProvider appVersionProvider) {
+    public VersionApiController(AppVersionProvider appVersionProvider) {
         this.appVersionProvider = appVersionProvider;
     }
 

@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.api;
 
 import com.cats.demo.entity.Cat;
 import com.cats.demo.entity.FoodConcept;
@@ -20,12 +20,12 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/graph")
-public class GraphDataController {
+public class GraphApiController {
 
     private final CatRepository catRepository;
     private final FoodConceptRepository foodConceptRepository;
 
-    public GraphDataController(CatRepository catRepository, FoodConceptRepository foodConceptRepository) {
+    public GraphApiController(CatRepository catRepository, FoodConceptRepository foodConceptRepository) {
         this.catRepository = catRepository;
         this.foodConceptRepository = foodConceptRepository;
     }
