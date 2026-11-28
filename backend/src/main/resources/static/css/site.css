@@ -1,0 +1,81 @@
+:root {
+    --pill-bg: #eef2ff;
+    --pill-color: #3730a3;
+    --pill-bg-hover: #4f46e5;
+}
+
+header.site-header {
+    margin-bottom: 1.5rem;
+}
+
+nav.pill-nav {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+nav.pill-nav a {
+    display: inline-block;
+    padding: 0.45rem 1.15rem;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--pill-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.15s, color 0.15s;
+}
+
+nav.pill-nav a:hover {
+    background: var(--pill-bg-hover);
+    color: #ffffff;
+}
+
+nav.pill-nav .has-submenu {
+    position: relative;
+    display: inline-block;
+}
+
+nav.pill-nav .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 0.4rem;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    padding: 0.4rem;
+    min-width: 160px;
+    z-index: 20;
+}
+
+nav.pill-nav .has-submenu:hover .submenu,
+nav.pill-nav .has-submenu:focus-within .submenu {
+    display: block;
+}
+
+nav.pill-nav .submenu a {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    background: none;
+    color: var(--pill-color);
+    font-weight: 500;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+nav.pill-nav .submenu a:hover {
+    background: var(--pill-bg);
+    color: var(--pill-color);
+}
+
+footer.site-footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    text-align: center;
+}

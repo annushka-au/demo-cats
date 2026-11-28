@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Relations — Neo4j Demo</title>
+    <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="/css/site.css"/>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; background: #fafafa; color: #1f2937; }
+        h1 { margin-bottom: 0.25rem; }
+        p.subtitle { color: #6b7280; margin-top: 0; }
+        a { color: #2563eb; }
+        #network { width: 100%; height: 600px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .legend { display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .legend a { display: inline-flex; align-items: center; font-size: 0.9rem; text-decoration: none; color: #1f2937; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid #e5e7eb; background: white; }
+        .legend a.active { border-color: currentColor; font-weight: 700; background: #f3f4f6; }
+        .legend .swatch { width: 14px; height: 4px; border-radius: 2px; margin-right: 0.4rem; display: inline-block; }
+        .filter-note { color: #6b7280; font-size: 0.85rem; margin: -0.5rem 0 1rem; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<h1>Relations</h1>
+<p class="subtitle">Cats and food, drawn as an actual graph (same data as the Neo4j Browser) — fetched live from <a href="/api/graph">/api/graph</a>.</p>
+
+<div class="legend" id="legend">
+    <a href="/graph-view" data-type="">All</a>
+    <a href="/graph-view?type=parent" data-type="parent"><span class="swatch" style="background:#16a34a"></span>Parent</a>
+    <a href="/graph-view?type=sister" data-type="sister"><span class="swatch" style="background:#db2777"></span>Sister</a>
+    <a href="/graph-view?type=play" data-type="play"><span class="swatch" style="background:#2563eb"></span>Plays with</a>
+    <a href="/graph-view?type=food" data-type="food"><span class="swatch" style="background:#d97706"></span>Eats (food)</a>
+</div>
+<p class="filter-note" id="filter-note"></p>
+
+<div id="network"></div>
+
+<script th:inline="javascript">
+    const EDGE_STYLE = {
+        parent: { color: '#16a34a', dashes: false, arrows: 'to' },
+        sister: { color: '#db2777', dashes: [4, 4], arrows: '' },
+        play:   { color: '#2563eb', dashes: false, arrows: '' },
+        food:   { color: '#d97706', dashes: false, arrows: 'to' }
+    };
+
+    const filterType = new URLSearchParams(window.location.search).get('type') || '';
+
+    document.querySelectorAll('#legend a').forEach(a => {
+        if (a.dataset.type === filterType) {
+            a.classList.add('active');
+        }
+    });
+
+    const LABELS = { parent: 'Parent', sister: 'Sister', play: 'Plays with', food: 'Eats (food)' };
+    if (filterType) {
+        document.getElementById('filter-note').textContent =
+            'Showing only: ' + (LABELS[filterType] || filterType) + ' — click "All" above to see everything.';
+    }
+
+    fetch('/api/graph')
+        .then(res => res.json())
+        .then(graph => {
+            let edgeData = graph.edges;
+            if (filterType) {
+                edgeData = edgeData.filter(e => e.type === filterType);
+            }
+
+            const usedNodeIds = new Set();
+            edgeData.forEach(e => { usedNodeIds.add(e.from); usedNodeIds.add(e.to); });
+            const nodeData = filterType ? graph.nodes.filter(n => usedNodeIds.has(n.id)) : graph.nodes;
+
+            const nodes = new vis.DataSet(nodeData.map(n => ({
+                id: n.id,
+                label: n.label,
+                group: n.group,
+                shape: n.shape,
+                image: n.image,
+                font: { multi: true },
+                color: n.group === 'food' ? { background: '#fef3c7', border: '#d97706' } : undefined
+            })));
+
+            const edges = new vis.DataSet(edgeData.map((e, i) => {
+                const style = EDGE_STYLE[e.type] || {};
+                return {
+                    id: i,
+                    from: e.from,
+                    to: e.to,
+                    label: e.label,
+                    color: { color: style.color },
+                    dashes: style.dashes,
+                    arrows: style.arrows,
+                    font: { align: 'middle', size: 11 },
+                    smooth: { type: 'curvedCW', roundness: 0.15 }
+                };
+            }));
+
+            const container = document.getElementById('network');
+            const options = {
+                nodes: {
+                    size: 32,
+                    borderWidth: 2,
+                    font: { size: 14 }
+                },
+                physics: {
+                    solver: 'forceAtlas2Based',
+                    stabilization: { iterations: 150 }
+                },
+                interaction: { hover: true }
+            };
+            new vis.Network(container, { nodes, edges }, options);
+        });
+</script>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

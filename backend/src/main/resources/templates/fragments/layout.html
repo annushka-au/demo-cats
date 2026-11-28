@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header class="site-header" th:fragment="header">
+    <nav class="pill-nav">
+        <a href="/">Cats</a>
+        <a href="/food-view">Food assortment</a>
+        <div class="has-submenu">
+            <a href="/graph-view">Relations</a>
+            <div class="submenu">
+                <a href="/graph-view?type=parent">Parent</a>
+                <a href="/graph-view?type=sister">Sister</a>
+                <a href="/graph-view?type=play">Plays with</a>
+                <a href="/graph-view?type=food">Eats (food)</a>
+            </div>
+        </div>
+        <a href="/feeding-form">Record feeding</a>
+    </nav>
+</header>
+
+<footer class="site-footer" th:fragment="footer">
+    <p>DEMO for ARDC presentation — version <span th:text="${appVersion}">1.0.0</span></p>
+</footer>
+
+</body>
+</html>

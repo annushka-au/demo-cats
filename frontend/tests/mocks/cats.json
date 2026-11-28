@@ -1,0 +1,22 @@
+[
+  {
+    "id": 0,
+    "name": "string",
+    "playsWith": [
+      {}
+    ],
+    "sisters": [
+      {}
+    ],
+    "eats": [
+      {
+        "id": 0,
+        "name": "string",
+        "broader": {}
+      }
+    ],
+    "children": [
+      {}
+    ]
+  }
+]

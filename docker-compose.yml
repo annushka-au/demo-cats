@@ -1,0 +1,67 @@
+services:
+  neo4j:
+    image: neo4j:5
+    environment:
+      - NEO4J_AUTH=neo4j/catspassword
+    ports:
+      - "7475:7474"
+      - "7688:7687"
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=catsdb
+      - POSTGRES_USER=cats
+      - POSTGRES_PASSWORD=catspassword
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cats -d catsdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      - SPRING_NEO4J_URI=bolt://neo4j:7687
+      - SPRING_NEO4J_AUTHENTICATION_USERNAME=neo4j
+      - SPRING_NEO4J_AUTHENTICATION_PASSWORD=catspassword
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/catsdb
+      - SPRING_DATASOURCE_USERNAME=cats
+      - SPRING_DATASOURCE_PASSWORD=catspassword
+      - APP_STAGING_DIR=/app/staging
+      - LOG_PATH=/app/logs
+      - APP_CORS_ALLOWED_ORIGIN=http://localhost:5174
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./backend/staging:/app/staging
+      - ./backend/logs:/app/logs
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      - API_PROXY_TARGET=http://backend:8080
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+
+volumes:
+  neo4j_data:
+  postgres_data:

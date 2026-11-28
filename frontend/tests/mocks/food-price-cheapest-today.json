@@ -1,0 +1,6 @@
+{
+  "foodName": "string",
+  "supplierName": "string",
+  "pricePerKg": 0,
+  "catName": "string"
+}

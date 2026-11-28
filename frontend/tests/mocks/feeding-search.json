@@ -1,0 +1,10 @@
+[
+  {
+    "catName": "string",
+    "foodName": "string",
+    "feedingDate": "2019-08-24",
+    "grams": 0,
+    "pricePerKg": 0,
+    "cost": 0
+  }
+]

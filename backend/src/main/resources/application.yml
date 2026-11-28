@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: cats-neo4j-demo
+  neo4j:
+    uri: ${SPRING_NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${SPRING_NEO4J_AUTHENTICATION_USERNAME:neo4j}
+      password: ${SPRING_NEO4J_AUTHENTICATION_PASSWORD:catspassword}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/catsdb}
+    username: ${SPRING_DATASOURCE_USERNAME:cats}
+    password: ${SPRING_DATASOURCE_PASSWORD:catspassword}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8080

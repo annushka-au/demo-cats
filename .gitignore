@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# IntelliJ
+.idea/
+*.iml
+
+# Backend (Maven)
+backend/target/
+
+# Backend runtime artifacts (not source - regenerated on container start)
+backend/logs/*.log
+backend/staging/*.csv
+backend/staging/processed/*
+backend/staging/failed/*
+!backend/staging/example.csv.sample
+
+# Frontend (also has its own frontend/.gitignore, kept here too for safety)
+**/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+**/*.tsbuildinfo

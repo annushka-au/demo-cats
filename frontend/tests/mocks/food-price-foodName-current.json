@@ -1,0 +1,9 @@
+[
+  {
+    "id": 0,
+    "foodName": "string",
+    "supplierName": "string",
+    "pricePerKg": 0,
+    "quotedDate": "2019-08-24"
+  }
+]
