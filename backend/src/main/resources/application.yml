@@ -5,11 +5,11 @@ spring:
     uri: ${SPRING_NEO4J_URI:bolt://localhost:7687}
     authentication:
       username: ${SPRING_NEO4J_AUTHENTICATION_USERNAME:neo4j}
-      password: ${SPRING_NEO4J_AUTHENTICATION_PASSWORD:catspassword}
+      password: ${SPRING_NEO4J_AUTHENTICATION_PASSWORD}
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/catsdb}
     username: ${SPRING_DATASOURCE_USERNAME:cats}
-    password: ${SPRING_DATASOURCE_PASSWORD:catspassword}
+    password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: update

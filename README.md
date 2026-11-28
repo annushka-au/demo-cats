@@ -36,7 +36,8 @@ of running the React dev server directly against a non-proxied backend.
 ## Running it
 
 ```bash
-cd ardc-neo4j-demo2
+cd cats-neo4j-demo2
+cp .env.example .env   # fill in your own passwords; .env is git-ignored
 docker compose up --build
 ```
 
@@ -47,7 +48,7 @@ Starts 4 containers: `neo4j`, `postgres`, `backend`, `frontend`.
 | **React app** | http://localhost:5174/ |
 | Thymeleaf pages (same backend) | http://localhost:8082/ |
 | Swagger / OpenAPI UI | http://localhost:8082/swagger-ui/index.html |
-| Neo4j Browser | http://localhost:7475 (user `neo4j`, password `catspassword`) |
+| Neo4j Browser | http://localhost:7475 (user `neo4j`, password from `.env`) |
 | Postgres | localhost:5433 |
 
 Ports are offset from `ardc-neo4j-demo` (8081/7474/7687/5432) so both projects
@@ -69,7 +70,7 @@ can run **simultaneously** without clashing — verified working side by side.
   shape does — that would need custom canvas drawing, so nodes are plain
   colored circles here.
 - **Feeding history**: filtering happens server-side (`GET /api/feeding/search`,
-  new endpoint, same `FeedingLogRepository.search()` the Thymeleaf controller
+  new endpoint, same `FeedingEntryRepository.search()` the Thymeleaf controller
   uses); sorting and pagination happen client-side in React state, same as
   how the Thymeleaf controller does it in Java.
 - Both the Thymeleaf form and the React form call the same `FeedingEntryService`

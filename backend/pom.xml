@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.ardcdemo</groupId>
+    <groupId>com.cats.demo</groupId>
     <artifactId>cats-neo4j-demo</artifactId>
     <version>0.1.0</version>
     <name>cats-neo4j-demo</name>
