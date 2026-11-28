@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.view;
 
 import com.cats.demo.mapping.CatFoodMapping;
 import com.cats.demo.dto.DailyFeedingDTO;

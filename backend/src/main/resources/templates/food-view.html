@@ -3,46 +3,35 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Food Assortment — Neo4j Demo</title>
+    <th:block th:replace="~{fragments/layout :: commonHead}"></th:block>
     <link rel="stylesheet" href="/css/site.css"/>
-    <style>
-        body { font-family: system-ui, sans-serif; margin: 2rem; background: #fafafa; color: #1f2937; }
-        h1 { margin-bottom: 0.25rem; }
-        p.subtitle { color: #6b7280; margin-top: 0; }
-        a { color: #2563eb; }
-        .root { font-weight: 700; font-size: 1.1rem; }
-        ul.categories { list-style: none; padding-left: 0; }
-        ul.categories > li { margin: 1rem 0; background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-        .category-name { font-weight: 600; color: #1e3a8a; }
-        ul.items { list-style: none; padding-left: 1.25rem; margin-top: 0.5rem; }
-        ul.items li { padding: 0.25rem 0; }
-        .badge.cat { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 999px; padding: 0.1rem 0.55rem; margin-left: 0.5rem; font-size: 0.8rem; }
-        .page-note { margin-top: 1.5rem; color: #9ca3af; font-size: 0.85rem; }
-    </style>
 </head>
 <body>
+<div class="page-container">
 <div th:replace="~{fragments/layout :: header}"></div>
 
 <h1>Food Assortment</h1>
 <p class="subtitle">SKOS-style broader/narrower ontology: <span th:text="${root.name}">Food</span> &rarr; category &rarr; item.</p>
 
-<p class="root" th:text="${root.name}">Food</p>
-<ul class="categories">
-    <li th:each="category : ${itemsByCategory.get(root.name)}">
-        <span class="category-name" th:text="${category.name}">Category</span>
-        <ul class="items">
-            <li th:each="item : ${itemsByCategory.get(category.name)}">
+<p class="food-root" th:text="${root.name}">Food</p>
+<ul class="food-categories">
+    <li class="food-category" th:each="category : ${itemsByCategory.get(root.name)}">
+        <span class="food-category-name" th:text="${category.name}">Category</span>
+        <ul class="food-items">
+            <li class="food-item" th:each="item : ${itemsByCategory.get(category.name)}">
                 <span th:text="${item.name}">Item</span>
-                <span class="badge cat" th:if="${foodToCat.get(item.name) != null}" th:text="${foodToCat.get(item.name)}">Cat</span>
+                <span class="badge" th:if="${foodToCat.get(item.name) != null}" th:text="${foodToCat.get(item.name)}">Cat</span>
             </li>
         </ul>
     </li>
 </ul>
 
-<div class="page-note">
-    JSON equivalent: <a href="/api/food">/api/food</a>. Each item's broader-path (e.g. Tuna &rarr; Fish &rarr; Food) is also available at
+<p class="subtitle" style="margin-top: var(--space-6)">
+    JSON equivalent: <a href="/api/food">/api/food</a>. Broader-path per item:
     <code>/api/food/{name}/broader-path</code>.
-</div>
+</p>
 
 <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
 </body>
 </html>

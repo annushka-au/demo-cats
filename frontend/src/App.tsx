@@ -38,7 +38,7 @@ function Footer() {
     }, []);
     return (
         <footer className="site-footer">
-            <p>DEMO for ARDC presentation — version {version} (React frontend)</p>
+            <p>Cats &amp; Food Ontology demo — version {version} (React frontend)</p>
         </footer>
     );
 }

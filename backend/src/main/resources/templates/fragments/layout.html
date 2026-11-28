@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:fragment="commonHead">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E"/>
+    </th:block>
+</head>
 <body>
 
 <header class="site-header" th:fragment="header">
+    <div class="brand"><span class="emoji">🐱</span>Cats &amp; Food Ontology</div>
     <nav class="pill-nav">
-        <a href="/">Cats</a>
-        <a href="/food-view">Food assortment</a>
+        <a href="/" th:classappend="${activePage == 'cats'} ? 'active'">Cats</a>
+        <a href="/food-view" th:classappend="${activePage == 'food'} ? 'active'">Food assortment</a>
         <div class="has-submenu">
-            <a href="/graph-view">Relations</a>
+            <a href="/graph-view" th:classappend="${activePage == 'graph'} ? 'active'">Relations</a>
             <div class="submenu">
                 <a href="/graph-view?type=parent">Parent</a>
                 <a href="/graph-view?type=sister">Sister</a>
@@ -15,12 +25,12 @@
                 <a href="/graph-view?type=food">Eats (food)</a>
             </div>
         </div>
-        <a href="/feeding-form">Record feeding</a>
+        <a href="/feeding-form" th:classappend="${activePage == 'feeding'} ? 'active'">Record feeding</a>
     </nav>
 </header>
 
 <footer class="site-footer" th:fragment="footer">
-    <p>DEMO for ARDC presentation — version <span th:text="${appVersion}">1.0.0</span></p>
+    <p>Cats &amp; Food Ontology demo — version <span th:text="${appVersion}">1.0.0</span> (Thymeleaf frontend)</p>
 </footer>
 
 </body>

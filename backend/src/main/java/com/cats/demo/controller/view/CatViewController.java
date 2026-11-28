@@ -1,4 +1,4 @@
-package com.cats.demo.controller;
+package com.cats.demo.controller.view;
 
 import com.cats.demo.entity.Cat;
 import com.cats.demo.repository.CatRepository;
