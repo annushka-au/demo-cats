@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-food-price
+      author: cats-demo
+      changes:
+        - createTable:
+            tableName: food_price
+            columns:
+              - column:
+                  name: food_name
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: price_per_kg
+                  type: numeric(38, 2)
+                  constraints:
+                    nullable: false

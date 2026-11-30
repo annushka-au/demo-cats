@@ -1,9 +1,14 @@
 package com.cats.demo.controller.view;
 
+import com.cats.demo.config.GlobalModelAttributes;
+import com.cats.demo.config.WebRequestUtils;
 import com.cats.demo.mapping.CatFoodMapping;
 import com.cats.demo.dto.DailyFeedingDTO;
 import com.cats.demo.repository.FeedingEntryRepository;
+import com.cats.demo.service.AuditLogService;
+import com.cats.demo.service.AuthService;
 import com.cats.demo.service.FeedingEntryService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,10 +30,15 @@ public class FeedingFormController {
 
     private final FeedingEntryService feedingEntryService;
     private final FeedingEntryRepository feedingEntryRepository;
+    private final AuthService authService;
+    private final AuditLogService auditLogService;
 
-    public FeedingFormController(FeedingEntryService feedingEntryService, FeedingEntryRepository feedingEntryRepository) {
+    public FeedingFormController(FeedingEntryService feedingEntryService, FeedingEntryRepository feedingEntryRepository,
+                                  AuthService authService, AuditLogService auditLogService) {
         this.feedingEntryService = feedingEntryService;
         this.feedingEntryRepository = feedingEntryRepository;
+        this.authService = authService;
+        this.auditLogService = auditLogService;
     }
 
     @GetMapping("/feeding-form")
@@ -83,8 +93,15 @@ public class FeedingFormController {
     @PostMapping("/feeding-form")
     public String submit(@RequestParam String catName,
                           @RequestParam BigDecimal grams,
-                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate feedingDate) {
+                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate feedingDate,
+                          HttpServletRequest request) {
         feedingEntryService.recordFeeding(catName, grams, feedingDate != null ? feedingDate : LocalDate.now());
+
+        WebRequestUtils.cookieValue(request, GlobalModelAttributes.JWT_COOKIE_NAME)
+                .flatMap(authService::resolve)
+                .ifPresent(researcher -> auditLogService.recordFeedingAction(
+                        researcher.getFullName(), WebRequestUtils.clientIp(request), catName, grams));
+
         return "redirect:/feeding-form";
     }
 

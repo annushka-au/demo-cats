@@ -9,8 +9,10 @@ import type {
     FeedingSearchParams,
     RecordFeedingPayload,
     VersionResponse,
-    CheapestFood
+    CheapestFood,
+    LoginResponse
 } from './types';
+import { authHeader } from './auth';
 
 async function getJson<T>(path: string): Promise<T> {
     const res = await fetch(path);
@@ -42,7 +44,7 @@ export const api = {
     recordFeeding: async (payload: RecordFeedingPayload): Promise<void> => {
         const res = await fetch('/api/feeding', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', ...authHeader() },
             body: JSON.stringify(payload)
         });
         if (!res.ok) {
@@ -50,5 +52,28 @@ export const api = {
         }
     },
 
-    cheapestToday: () => getJson<CheapestFood>('/api/food-price/cheapest-today')
+    cheapestToday: () => getJson<CheapestFood>('/api/food-price/cheapest-today'),
+
+    login: async (username: string, password: string): Promise<LoginResponse> => {
+        const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        if (!res.ok) {
+            throw new Error('Invalid username or password');
+        }
+        return res.json();
+    },
+
+    // Server-rendered HTML (fragments/notification-panel.html :: panel) -
+    // the same template the Thymeleaf pages use, fetched as markup rather
+    // than JSON so both frontends share one source of truth for the panel.
+    feedingSummaryHtml: async (): Promise<string> => {
+        const res = await fetch('/api/notifications/feeding-summary', { headers: authHeader() });
+        if (!res.ok) {
+            throw new Error(`/api/notifications/feeding-summary -> ${res.status}`);
+        }
+        return res.text();
+    }
 };

@@ -1,12 +1,23 @@
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
 import { api } from './api';
+import { getSession, clearSession, isAuthenticated } from './auth';
 import CatsPage from './pages/CatsPage';
 import FoodPage from './pages/FoodPage';
 import RelationsPage from './pages/RelationsPage';
 import FeedingPage from './pages/FeedingPage';
+import LoginPage from './pages/LoginPage';
+import NotificationPanel from './components/NotificationPanel';
 
 function Header() {
+    const navigate = useNavigate();
+    const session = getSession();
+
+    function logout() {
+        clearSession();
+        navigate('/login');
+    }
+
     return (
         <header className="site-header">
             <div className="brand">
@@ -27,6 +38,12 @@ function Header() {
                 </div>
                 <NavLink to="/feeding" className={({ isActive }) => (isActive ? 'active' : '')}>Record feeding</NavLink>
             </nav>
+            {session && (
+                <div className="session-info">
+                    <span>{session.fullName}</span>
+                    <a href="#" onClick={(e) => { e.preventDefault(); logout(); }}>Log out</a>
+                </div>
+            )}
         </header>
     );
 }
@@ -43,10 +60,18 @@ function Footer() {
     );
 }
 
-export default function App() {
+function RequireAuth({ children }: { children: ReactNode }) {
+    if (!isAuthenticated()) {
+        return <Navigate to="/login" replace />;
+    }
+    return <>{children}</>;
+}
+
+function MainApp() {
     return (
-        <BrowserRouter>
+        <>
             <Header />
+            <NotificationPanel />
             <Routes>
                 <Route path="/" element={<CatsPage />} />
                 <Route path="/food" element={<FoodPage />} />
@@ -54,6 +79,24 @@ export default function App() {
                 <Route path="/feeding" element={<FeedingPage />} />
             </Routes>
             <Footer />
+        </>
+    );
+}
+
+export default function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route
+                    path="/*"
+                    element={(
+                        <RequireAuth>
+                            <MainApp />
+                        </RequireAuth>
+                    )}
+                />
+            </Routes>
         </BrowserRouter>
     );
 }

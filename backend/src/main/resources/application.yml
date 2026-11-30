@@ -12,8 +12,22 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: 720
+  researchers:
+    researcher1-username: ${RESEARCHER1_USERNAME}
+    researcher1-full-name: ${RESEARCHER1_FULLNAME}
+    researcher1-password: ${RESEARCHER1_PASSWORD}
+    researcher2-username: ${RESEARCHER2_USERNAME}
+    researcher2-full-name: ${RESEARCHER2_FULLNAME}
+    researcher2-password: ${RESEARCHER2_PASSWORD}
 
 server:
   port: 8080

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Login — Cats &amp; Food Ontology</title>
+    <th:block th:replace="~{fragments/layout :: commonHead}"></th:block>
+    <link rel="stylesheet" href="/css/site.css"/>
+</head>
+<body>
+<div class="login-page">
+    <form class="login-card entry-form" method="post" th:action="@{/login}">
+        <div class="brand"><span class="emoji">🐱</span>Cats &amp; Food Ontology</div>
+        <h1>Researcher login</h1>
+        <p class="subtitle">Sign in to see the feeding notification panel.</p>
+
+        <p class="login-error" th:if="${error}" th:text="${error}">Invalid username or password.</p>
+
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" placeholder="Researcher1" required="required" autofocus="autofocus"/>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required="required"/>
+
+        <button type="submit" style="margin-top: var(--space-4)">Log in</button>
+    </form>
+</div>
+</body>
+</html>

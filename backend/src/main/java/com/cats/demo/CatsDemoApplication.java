@@ -2,6 +2,7 @@ package com.cats.demo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.jooq.JooqAutoConfiguration;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -20,7 +21,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * includeFilter keyed on the repository's base interface
  * (Neo4jRepository vs JpaRepository) to pick out only its own repositories.
  */
-@SpringBootApplication
+// JooqAutoConfiguration is excluded: it wants a single PlatformTransactionManager,
+// but this app has two (Neo4j + JPA, see TransactionManagerConfig), and it would
+// also create a redundant second DSLContext bean alongside JooqConfig's manual one.
+@SpringBootApplication(exclude = JooqAutoConfiguration.class)
 @EnableRetry
 @EnableScheduling
 @EnableNeo4jRepositories(

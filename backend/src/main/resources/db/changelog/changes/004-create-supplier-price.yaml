@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-supplier-price
+      author: cats-demo
+      changes:
+        - createTable:
+            tableName: supplier_price
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: food_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: supplier_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_per_kg
+                  type: numeric(38, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quoted_date
+                  type: date
+                  constraints:
+                    nullable: false

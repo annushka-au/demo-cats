@@ -27,6 +27,10 @@
         </div>
         <a href="/feeding-form" th:classappend="${activePage == 'feeding'} ? 'active'">Record feeding</a>
     </nav>
+    <div class="session-info" th:if="${currentResearcher}">
+        <span th:text="${currentResearcher.fullName}">Researcher</span>
+        <a href="/logout">Log out</a>
+    </div>
 </header>
 
 <footer class="site-footer" th:fragment="footer">

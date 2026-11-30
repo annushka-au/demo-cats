@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  The single template for the right-side feeding notification panel.
+  Rendered two ways from the same file, so there is exactly one source of
+  truth for its wording/layout:
+   - Thymeleaf pages (cats/food-view/graph-view/feeding-form) th:replace this
+     fragment directly, using the feedingSummary model attribute that
+     GlobalModelAttributes already injects into every page.
+   - NotificationApiController renders this same fragment to an HTML string
+     for GET /api/notifications/feeding-summary, which the React SPA fetches
+     and drops into the DOM as-is (see components/NotificationPanel.tsx).
+-->
+<aside class="notification-panel" th:fragment="panel" th:if="${feedingSummary}">
+    <p class="notification-greeting" th:text="${feedingSummary.greeting}">Hello, here is your feeding report.</p>
+
+    <!-- data-section markers let NotificationPanel.tsx live-patch (via SSE) without depending on header wording -->
+    <div class="notification-section" data-section="fed">
+        <h3 th:text="${feedingSummary.fedHeader}">Food eaten</h3>
+        <ul class="notification-list" th:if="${not #lists.isEmpty(feedingSummary.fedLines)}">
+            <li th:each="line : ${feedingSummary.fedLines}" th:text="${line}">Cat ate N g of Food</li>
+        </ul>
+        <p class="notification-empty" th:if="${#lists.isEmpty(feedingSummary.fedLines)}" th:text="${feedingSummary.fedEmptyMessage}">No cats have eaten.</p>
+    </div>
+
+    <div class="notification-section" data-section="notfed">
+        <h3 th:text="${feedingSummary.notFedHeader}">Not fed yet</h3>
+        <ul class="notification-list" th:if="${not #lists.isEmpty(feedingSummary.notFedLines)}">
+            <li th:each="line : ${feedingSummary.notFedLines}" th:text="${line}">Cat has not been fed</li>
+        </ul>
+        <p class="notification-empty" th:if="${#lists.isEmpty(feedingSummary.notFedLines)}" th:text="${feedingSummary.notFedEmptyMessage}">All cats have been fed.</p>
+    </div>
+</aside>
+</body>
+</html>

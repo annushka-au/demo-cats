@@ -45,7 +45,10 @@ public class FeedingEntrySeedingService {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         int rows = 0;
 
-        for (int daysAgo = 29; daysAgo >= 0; daysAgo--) {
+        // Starts at 1, not 0: today is deliberately left with zero entries, so
+        // a fresh seed demonstrates the notification panel's "not fed yet"
+        // state cleanly instead of every cat already showing as fed on first boot.
+        for (int daysAgo = 29; daysAgo >= 1; daysAgo--) {
             LocalDate date = today.minusDays(daysAgo);
             for (Map.Entry<String, String> catFood : CatFoodMapping.CAT_TO_FOOD.entrySet()) {
                 String catName = catFood.getKey();
@@ -60,7 +63,7 @@ public class FeedingEntrySeedingService {
             }
         }
 
-        log.info("Seeded feeding entries: {} food prices, {} feeding-entry rows (30 days x 4 cats)",
+        log.info("Seeded feeding entries: {} food prices, {} feeding-entry rows (29 days x 4 cats, today left empty)",
                 CatFoodMapping.BASE_PRICE_PER_KG.size(), rows);
     }
 }

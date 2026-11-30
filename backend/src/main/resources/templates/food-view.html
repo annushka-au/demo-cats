@@ -9,6 +9,7 @@
 <body>
 <div class="page-container">
 <div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/notification-panel :: panel}"></div>
 
 <h1>Food Assortment</h1>
 <p class="subtitle">SKOS-style broader/narrower ontology: <span th:text="${root.name}">Food</span> &rarr; category &rarr; item.</p>

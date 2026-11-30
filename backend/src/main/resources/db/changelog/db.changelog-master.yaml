@@ -1,0 +1,12 @@
+databaseChangeLog:
+  # Order matters: feeding_entry's FK needs food_price to exist first.
+  - include:
+      file: db/changelog/changes/001-create-food-price.yaml
+  - include:
+      file: db/changelog/changes/002-create-feeding-entry.yaml
+  - include:
+      file: db/changelog/changes/003-create-researcher.yaml
+  - include:
+      file: db/changelog/changes/004-create-supplier-price.yaml
+  - include:
+      file: db/changelog/changes/005-create-audit-log.yaml

@@ -76,3 +76,9 @@ export interface CheapestFood {
     pricePerKg: number;
     catName: string | null;
 }
+
+export interface LoginResponse {
+    token: string;
+    username: string;
+    fullName: string;
+}
