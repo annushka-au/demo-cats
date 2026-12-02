@@ -54,7 +54,7 @@ showing any data:
 
 | Username | Password | Name |
 |---|---|---|
-| `Researcher1` | from `RESEARCHER1_PASSWORD` in `.env` | Jo Davids |
+| `Researcher1` | from `RESEARCHER1_PASSWORD` in `.env` | Mia Carter |
 | `Researcher2` | from `RESEARCHER2_PASSWORD` in `.env` | Tom Kwirck |
 
 - Passwords are BCrypt-hashed before storage (`PasswordEncoderConfig`),

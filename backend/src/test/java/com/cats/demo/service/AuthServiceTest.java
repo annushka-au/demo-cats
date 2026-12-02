@@ -35,7 +35,7 @@ class AuthServiceTest {
 
     @Test
     void login_withCorrectPassword_returnsTokenAndFullName() {
-        Researcher researcher = new Researcher("Researcher1", "Jo Davids", "hashed");
+        Researcher researcher = new Researcher("Researcher1", "Mia Carter", "hashed");
         when(researcherRepository.findByUsername("Researcher1")).thenReturn(researcher);
         when(passwordEncoder.matches("secret", "hashed")).thenReturn(true);
         when(jwtService.generateToken(researcher)).thenReturn("jwt-token");
@@ -44,12 +44,12 @@ class AuthServiceTest {
 
         assertThat(result.getToken()).isEqualTo("jwt-token");
         assertThat(result.getUsername()).isEqualTo("Researcher1");
-        assertThat(result.getFullName()).isEqualTo("Jo Davids");
+        assertThat(result.getFullName()).isEqualTo("Mia Carter");
     }
 
     @Test
     void login_withWrongPassword_throwsUnauthorized() {
-        Researcher researcher = new Researcher("Researcher1", "Jo Davids", "hashed");
+        Researcher researcher = new Researcher("Researcher1", "Mia Carter", "hashed");
         when(researcherRepository.findByUsername("Researcher1")).thenReturn(researcher);
         when(passwordEncoder.matches("wrong", "hashed")).thenReturn(false);
 
@@ -69,7 +69,7 @@ class AuthServiceTest {
 
     @Test
     void resolve_withValidToken_returnsResearcher() {
-        Researcher researcher = new Researcher("Researcher1", "Jo Davids", "hashed");
+        Researcher researcher = new Researcher("Researcher1", "Mia Carter", "hashed");
         when(jwtService.extractUsername("jwt-token")).thenReturn(Optional.of("Researcher1"));
         when(researcherRepository.findByUsername("Researcher1")).thenReturn(researcher);
 

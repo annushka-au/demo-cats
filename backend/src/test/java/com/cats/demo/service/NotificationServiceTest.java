@@ -38,9 +38,9 @@ class NotificationServiceTest {
                 new DailyFeedingDTO("Alisa", "Chicken", today, new BigDecimal("80.0"), new BigDecimal("8.00"))
         ));
 
-        FeedingSummaryDTO summary = notificationService.buildFeedingSummary(new Researcher("Researcher1", "Jo Davids", "hashed"));
+        FeedingSummaryDTO summary = notificationService.buildFeedingSummary(new Researcher("Researcher1", "Mia Carter", "hashed"));
 
-        assertThat(summary.getGreeting()).contains("Jo Davids").contains(today.toString());
+        assertThat(summary.getGreeting()).contains("Mia Carter").contains(today.toString());
         assertThat(summary.getFedLines()).containsExactly(
                 "Bax ate 120g of Tuna",
                 "Alisa ate 80g of Chicken");
