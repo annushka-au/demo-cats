@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
     <title>Login — Cats &amp; Food Ontology</title>
@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="login-page">
+<main>
     <form class="login-card entry-form" method="post" th:action="@{/login}">
         <div class="brand"><span class="emoji">🐱</span>Cats &amp; Food Ontology</div>
         <h1>Researcher login</h1>
@@ -35,6 +36,7 @@
 
         <button type="submit" style="margin-top: var(--space-4)">Log in</button>
     </form>
+</main>
 </div>
 </body>
 </html>

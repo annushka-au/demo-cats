@@ -27,6 +27,7 @@ export default function LoginPage() {
 
     return (
         <div className="login-page">
+            <main>
             <form className="login-card entry-form" onSubmit={submit}>
                 <div className="brand"><span className="emoji">🐱</span>Cats &amp; Food Ontology</div>
                 <h1>Researcher login</h1>
@@ -71,6 +72,7 @@ export default function LoginPage() {
                     {loading ? 'Logging in…' : 'Log in'}
                 </button>
             </form>
+            </main>
         </div>
     );
 }

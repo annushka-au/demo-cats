@@ -99,7 +99,7 @@ export default function FeedingPage() {
             <p className="subtitle">Posted to the same PostgreSQL-backed REST API as the Thymeleaf form (POST /api/feeding).</p>
 
             <div className="feeding-layout">
-                <aside className="feeding-sidebar">
+                <aside className="feeding-sidebar" aria-label="Record a feeding">
                     <form className="entry-form" onSubmit={submit}>
                         <label>
                             Cat

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
     <title>Cats &amp; Food Ontology — Neo4j Demo</title>
@@ -11,6 +11,7 @@
 <div th:replace="~{fragments/layout :: header}"></div>
 <div th:replace="~{fragments/notification-panel :: panel}"></div>
 
+<main>
 <h1>Cats &amp; Food Ontology</h1>
 <p class="subtitle">Server-rendered via Spring MVC Model + Thymeleaf. JSON equivalents: <a href="/api/cats">/api/cats</a>, <a href="/api/food">/api/food</a>.</p>
 
@@ -66,6 +67,7 @@
 <p class="page-note">
     Spring Boot 21 + Spring Data Neo4j + Thymeleaf demo. Graph also browsable at the Neo4j Browser (port 7474).
 </p>
+</main>
 
 <div th:replace="~{fragments/layout :: footer}"></div>
 </div>

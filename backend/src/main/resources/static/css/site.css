@@ -5,8 +5,8 @@
     --color-border: #e5e7eb;
     --color-border-strong: #d1d5db;
     --color-text: #111827;
-    --color-text-muted: #6b7280;
-    --color-text-faint: #9ca3af;
+    --color-text-muted: #5a6270; /* was #6b7280 - only 4.43:1 on --color-bg, fails WCAG AA's 4.5:1 */
+    --color-text-faint: #6e6e6e; /* was #9ca3af - only 2.32:1 on --color-bg, fails WCAG AA's 4.5:1 */
 
     --color-primary: #4338ca;
     --color-primary-hover: #3730a3;
@@ -219,8 +219,10 @@ code {
     font-weight: 600;
 }
 .badge.food { background: #fef3c7; color: #92400e; }
-.badge.sister { background: #fce7f3; color: var(--color-sister); }
-.badge.parent { background: #dcfce7; color: var(--color-parent); }
+/* Text colors here are overridden from --color-sister/--color-parent (used as-is elsewhere
+   for non-text swatches/graph edges, which only need 3:1) - at 3.91:1/3.00:1 they fail text's 4.5:1. */
+.badge.sister { background: #fce7f3; color: #a3154f; }
+.badge.parent { background: #dcfce7; color: #166534; }
 
 img.avatar {
     width: 36px;
@@ -404,7 +406,8 @@ button:disabled { background: var(--color-border-strong); color: var(--color-tex
 .notification-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); font-size: 0.88rem; }
 .notification-list li { padding: 0.3rem 0.5rem; border-radius: var(--radius-sm); background: var(--color-primary-soft); color: var(--color-primary-soft-text); }
 /* Fed entries get a light-green background to stand out from "not fed yet" (left unchanged above) */
-.notification-section[data-section="fed"] .notification-list li { background: #dcfce7; color: var(--color-parent); }
+/* #166534 (not --color-parent, #16a34a) - that ratio on this background is only 3.0, fails WCAG AA's 4.5:1 for normal text; this is 6.49 */
+.notification-section[data-section="fed"] .notification-list li { background: #dcfce7; color: #166534; }
 .notification-empty { margin: 0; font-size: 0.85rem; color: var(--color-text-faint); }
 
 @media (max-width: 1400px) {

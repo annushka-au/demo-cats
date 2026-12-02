@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
     <title>Food Assortment — Neo4j Demo</title>
@@ -11,6 +11,7 @@
 <div th:replace="~{fragments/layout :: header}"></div>
 <div th:replace="~{fragments/notification-panel :: panel}"></div>
 
+<main>
 <h1>Food Assortment</h1>
 <p class="subtitle">SKOS-style broader/narrower ontology: <span th:text="${root.name}">Food</span> &rarr; category &rarr; item.</p>
 
@@ -31,6 +32,7 @@
     JSON equivalent: <a href="/api/food">/api/food</a>. Broader-path per item:
     <code>/api/food/{name}/broader-path</code>.
 </p>
+</main>
 
 <div th:replace="~{fragments/layout :: footer}"></div>
 </div>

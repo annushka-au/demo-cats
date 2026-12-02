@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
     <title>Record Feeding — Neo4j Demo</title>
@@ -11,11 +11,12 @@
 <div th:replace="~{fragments/layout :: header}"></div>
 <div th:replace="~{fragments/notification-panel :: panel}"></div>
 
+<main>
 <h1>Record Feeding</h1>
 <p class="subtitle">Saved to PostgreSQL (feeding_entry), joined against food_price to compute cost.</p>
 
 <div class="feeding-layout">
-    <aside class="feeding-sidebar">
+    <aside class="feeding-sidebar" aria-label="Record a feeding">
         <form class="entry-form" method="post" th:action="@{/feeding-form}">
             <label for="catName">Cat</label>
             <select id="catName" name="catName">
@@ -117,6 +118,7 @@
         </div>
     </section>
 </div>
+</main>
 
 <div th:replace="~{fragments/layout :: footer}"></div>
 </div>

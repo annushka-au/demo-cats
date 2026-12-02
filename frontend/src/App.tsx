@@ -72,12 +72,14 @@ function MainApp() {
         <>
             <Header />
             <NotificationPanel />
-            <Routes>
-                <Route path="/" element={<CatsPage />} />
-                <Route path="/food" element={<FoodPage />} />
-                <Route path="/relations" element={<RelationsPage />} />
-                <Route path="/feeding" element={<FeedingPage />} />
-            </Routes>
+            <main>
+                <Routes>
+                    <Route path="/" element={<CatsPage />} />
+                    <Route path="/food" element={<FoodPage />} />
+                    <Route path="/relations" element={<RelationsPage />} />
+                    <Route path="/feeding" element={<FeedingPage />} />
+                </Routes>
+            </main>
             <Footer />
         </>
     );

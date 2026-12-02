@@ -12,7 +12,7 @@
      for GET /api/notifications/feeding-summary, which the React SPA fetches
      and drops into the DOM as-is (see components/NotificationPanel.tsx).
 -->
-<aside class="notification-panel" th:fragment="panel" th:if="${feedingSummary}">
+<aside class="notification-panel" aria-label="Feeding notifications" th:fragment="panel" th:if="${feedingSummary}">
     <p class="notification-greeting" th:text="${feedingSummary.greeting}">Hello, here is your feeding report.</p>
 
     <!-- data-section markers let NotificationPanel.tsx live-patch (via SSE) without depending on header wording -->
