@@ -1,28 +1,18 @@
-# Did I use a Claude Code Skill for the UI work?
+# UI work: what was actually used
 
-No. For the login page icons, the notification panel styling, and the
-accessibility fixes, I didn't load or run any Claude Code Skill. I want to
-say that plainly rather than dress it up.
+The login icons, notification panel styling, and accessibility fixes came
+from three things:
 
-The Skills available to me that sound UI-related — `dataviz`,
-`artifact-design`, `artifact-diagramming`, `artifact-capabilities` — are
-all built for a different thing: Claude Artifacts, the standalone pages
-published and viewed inside claude.ai. This project isn't that. It's a
-real Spring Boot and React application, built with Maven and Vite, that
-lives in this git repo. Editing `LoginPage.tsx` or `login.html` isn't what
-those Skills are for, so I didn't reach for them.
+- This project's own existing colors, spacing, and corner-radius values in
+  `index.css` / `site.css` — new UI matched those instead of inventing a
+  new look.
+- Contrast ratios calculated by hand with the WCAG formula, to find
+  replacement colors that actually pass, rather than guessing.
+- `axe-core`, a well-known open source accessibility checker (the same
+  engine behind Chrome DevTools' Accessibility panel), run against every
+  page in both frontends to find and confirm fixes for real violations.
 
-What I actually did instead:
-
-- Matched the colors, spacing, and corner-radius values already defined in
-  `index.css` and `site.css`, rather than inventing a new look.
-- Calculated exact color contrast ratios by hand (small one-off scripts
-  using the WCAG formula) to find replacement colors that pass, instead of
-  guessing.
-- Ran `axe-core` — a well-known open source accessibility checker, the
-  same engine behind Chrome's own DevTools Accessibility panel — against
-  every page in both frontends to find real violations and confirm they
-  were fixed.
-
-So: ordinary reasoning about the existing codebase, some contrast math, and
-one standard open-source testing tool. No packaged Skill was part of it.
+No Claude Code Skill was part of this. The UI-sounding ones available
+(`dataviz`, `artifact-design`, and friends) are built for Claude Artifacts
+— standalone pages published inside claude.ai — not for editing a real
+Spring Boot/React app that lives in a git repo.
