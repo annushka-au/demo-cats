@@ -43,7 +43,7 @@ export default function LoginPage() {
                     <input
                         id="username"
                         type="text"
-                        placeholder="Researcher1"
+                        placeholder="Insert your login"
                         required
                         autoFocus
                         value={username}
@@ -60,6 +60,7 @@ export default function LoginPage() {
                     <input
                         id="password"
                         type="password"
+                        placeholder="Insert your password"
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
