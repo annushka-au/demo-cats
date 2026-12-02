@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /** Holds one SseEmitter per open /api/notifications/stream connection and fans out each feeding event to all of them. */
@@ -24,6 +25,27 @@ public class FeedingEventBroadcaster {
         emitter.onCompletion(() -> emitters.remove(emitter));
         emitter.onTimeout(() -> emitters.remove(emitter));
         emitter.onError(e -> emitters.remove(emitter));
+
+        // Tomcat doesn't flush the response (not even headers) until the first
+        // emitter.send() - fine for Chrome, which only needs "headers + first
+        // event" to arrive together eventually, but Firefox's EventSource never
+        // leaves CONNECTING state without an immediate flush. A harmless
+        // comment line (ignored by every SSE client) forces that flush right
+        // away instead of waiting for the first real feeding event.
+        //
+        // This send has to happen *after* subscribe() returns the emitter to
+        // Spring MVC, not before: sending synchronously here (pre-return)
+        // corrupts the emitter for later async sends from
+        // PostgresFeedingListener's background thread, since Spring hasn't
+        // registered/initialized the emitter's async context yet at this point.
+        CompletableFuture.runAsync(() -> {
+            try {
+                emitter.send(SseEmitter.event().comment("connected"));
+            } catch (Exception e) {
+                log.debug("Could not send initial SSE comment: {}", e.getMessage());
+            }
+        });
+
         return emitter;
     }
 
